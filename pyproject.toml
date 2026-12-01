@@ -46,7 +46,7 @@ dev = [
 	"pre-commit==3.6.1",
 	"pyright==1.1.400",
 	"pytest==9.2.0",
-	"pytest-asyncio==1.4.1",
+	"pytest-asyncio==1.5.0",
 	"pytest-mock==3.17.0",
 	"toml==0.10.2",
 ]
