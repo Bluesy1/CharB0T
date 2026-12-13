@@ -11,7 +11,7 @@ authors = [
 	{name = "Bluesy1", email = "68259537+Bluesy1@users.noreply.github.com"}
 ]
 license = "MIT"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 classifiers = [
 	"Development Status :: 5 - Production/Stable",
 	"Intended Audience :: End Users/Desktop",
@@ -34,7 +34,7 @@ dependencies = [
 	"typing-extensions==4.16.0",
 	"tzdata==2026.6",
 	"urlextract==1.10.0",
-	"uvloop==0.23.0 ; sys_platform != 'win32'",
+	"uvloop==0.24.0 ; sys_platform != 'win32'",
 	"validators==0.29.0",
 ]
 
@@ -72,19 +72,19 @@ filterwarnings = [
 	"ignore:'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16:DeprecationWarning",
 ]
 
-[tool.pyright]
-pythonPlatform = "Linux"
-reportUnnecessaryTypeIgnoreComment = true
-reportIncompatibleMethodOverride = false
-exclude = [
-	"**/__pycache__/**",
-	"venv",
-	".git",
-	".venv",
-	"**/node_modules",
-	"**/.*",
-	"**/xcfp",
-]
+# [tool.pyright]
+# pythonPlatform = "Linux"
+# reportUnnecessaryTypeIgnoreComment = true
+# reportIncompatibleMethodOverride = false
+# exclude = [
+# 	"**/__pycache__/**",
+# 	"venv",
+# 	".git",
+# 	".venv",
+# 	"**/node_modules",
+# 	"**/.*",
+# 	"**/xcfp",
+# ]
 
 [tool.ruff]
 line-length = 120 # Maximum line length - 88 is too short IMO

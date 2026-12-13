@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Dependencies
         run: |
           pip install ruff -c ruff-requirements.txt
@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.13", "3.14", "3.15" ]
+        python-version: [ "3.15" ]
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: ikalnytskyi/action-setup-postgres@v9
