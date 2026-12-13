@@ -329,9 +329,11 @@ class ModSupportModal(ui.Modal, title="Mod Support Form"):
         interaction : Interaction
             The interaction instance.
         """
+        # pyrefly: ignore[bad-assignment]
         category: discord.CategoryChannel = interaction.client.get_channel(
             942578610336837632
         ) or await interaction.client.fetch_channel(942578610336837632)  # pyright: ignore[reportAssignmentType]
+        # pyrefly: ignore[bad-assignment]
         guild: discord.Guild = interaction.guild  # pyright: ignore[reportAssignmentType]
         perms = {guild.get_role(_EVERYONE): _PERMS_HIDE_CHANNEL, interaction.user: _PERMS_SHOW_CHANNEL}
         if self.channel_name.startswith("Private"):
@@ -339,6 +341,7 @@ class ModSupportModal(ui.Modal, title="Mod Support Form"):
         else:
             perms[guild.get_role(_MOD_ROLE)] = _PERMS_SHOW_CHANNEL
         channel = await guild.create_text_channel(
+            # pyrefly: ignore[bad-argument-type]
             self.channel_name, category=category, overwrites=perms, topic=self.short_description.value
         )
         long = "     They supplied a longer description: "

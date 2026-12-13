@@ -167,6 +167,7 @@ class Game:
                 mines += check_pos(pos + 1 + width)
             if mines:
                 # We know at this point mines is an int from 1 to 8
+                # pyrefly: ignore[bad-assignment]
                 self.cells[pos].content = mines  # pyright: ignore[reportAttributeAccessIssue]
                 self.numbers_total += 1
 

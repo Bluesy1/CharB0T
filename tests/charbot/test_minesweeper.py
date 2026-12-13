@@ -270,6 +270,7 @@ def test_cell_revealed_setter():
     cell.revealed = True
     assert cell.revealed is True
     with pytest.raises(TypeError, match="Expected bool, got <class 'int'> instead!"):
+        # pyrefly: ignore[bad-argument-type]
         cell.revealed = 1  # pyright: ignore[reportAttributeAccessIssue]
 
 
@@ -279,6 +280,7 @@ def test_cell_marked_setter():
     cell.marked = True
     assert cell.marked is True
     with pytest.raises(TypeError, match="Expected bool, got <class 'int'> instead!"):
+        # pyrefly: ignore[bad-argument-type]
         cell.marked = 1  # pyright: ignore[reportAttributeAccessIssue]
 
 
@@ -288,6 +290,7 @@ def test_board_draw(monkeypatch):
     monkeypatch.setattr(random, "shuffle", rand.shuffle)
     game = Game.beginner()
     assert game.reveal() is RevealResult.Empty
+    # pyrefly: ignore[missing-attribute]
     assert game._Game__initialized is True  # pyright: ignore[reportAttributeAccessIssue]
     game.reset()
     with (

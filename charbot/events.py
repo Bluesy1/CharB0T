@@ -630,6 +630,7 @@ class Events(Cog):
         if self.tilde_regex.search(message.content):  # pragma: no cover
             await message.delete()
             return
+        # pyrefly: ignore[bad-assignment]
         urls: frozenset[str] = frozenset(self.extractor.gen_urls(message.content))  # pyright: ignore[reportAssignmentType]
         if any("t.me" in url or "telegram.me" in url for url in urls) and IS_NOT_MOD:
             try:

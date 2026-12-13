@@ -43,6 +43,7 @@ class Betas(commands.Cog):
             return
         if "my banner" in message.content.lower() and message.channel.id == constants.GUILD_ID:
             async with self.bot.pool.acquire() as conn:
+                # pyrefly: ignore[bad-assignment]
                 banner_rec: BannerStatusPoints | None = await conn.fetchrow(  # pyright: ignore[reportAssignmentType]
                     "SELECT banners.user_id as user_id, quote, banners.color as color, cooldown, approved,"
                     "u.points as POINTS FROM banners JOIN users u on banners.user_id = u.id WHERE banners.user_id = $1",
@@ -155,6 +156,7 @@ class Betas(commands.Cog):
             The interaction object for the current context
         """
         await interaction.response.defer(ephemeral=True)
+        # pyrefly: ignore[bad-assignment]
         banner_rec: BannerStatusPoints | None = await interaction.client.pool.fetchrow(  # pyright: ignore[reportAssignmentType]
             "SELECT banners.user_id as user_id, quote, banners.color as color, cooldown, approved,"
             "u.points as POINTS FROM banners JOIN users u on banners.user_id = u.id WHERE banners.user_id = $1",
@@ -181,6 +183,7 @@ class Betas(commands.Cog):
         member = cast(discord.Member, ctx.author)
         if not member.guild_permissions.manage_roles:
             return
+        # pyrefly: ignore[bad-assignment]
         banner_rec: BannerStatus | None = await ctx.bot.pool.fetchrow(  # pyright: ignore[reportAssignmentType]
             "SELECT banners.user_id as user_id, quote, banners.color as color, cooldown, approved,"
             "u.points as POINTS FROM banners JOIN users u on banners.user_id = u.id WHERE banners.approved = FALSE "

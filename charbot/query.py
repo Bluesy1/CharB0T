@@ -185,6 +185,7 @@ class Query(Cog):
             buf = BytesIO()
             img.save(buf, format="PNG", save_all=False)
             img = Image.open(buf)
+        # pyrefly: ignore[no-matching-overload]
         unfiltered = re.sub(r"\n[\n ]*", "\n", pytesseract.image_to_string(ImageOps.grayscale(img)))
         return re.sub(r"", "", unfiltered, flags=re.IGNORECASE)
 

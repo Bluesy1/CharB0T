@@ -20,6 +20,7 @@ __all__ = ("Shrugman", "words")
 
 FailStates = Enum(
     "FailStates",
+    # pyrefly: ignore[bad-class-definition]
     r"<:KHattip:896043110717608009> `¯` `¯\` `¯\_` `¯\_(` `¯\_(ツ` `¯\_(ツ)` `¯\_(ツ)_` `¯\_(ツ)_/` `¯\_(ツ)_/¯`",
     start=0,
 )

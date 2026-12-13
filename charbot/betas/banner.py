@@ -54,6 +54,7 @@ def interpolate(
         raise ValueError(f"Invalid end color: {t_co}")
     det_co = [(t - f) / interval for f, t in zip(f_co, t_co)]
     for i in range(interval):
+        # pyrefly: ignore[invalid-yield]
         yield tuple(round(f + det * i) for f, det in zip(f_co, det_co))  # pyright: ignore[reportReturnType]
 
 

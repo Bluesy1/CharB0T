@@ -86,9 +86,12 @@ async def test_rule_command(mocker: MockerFixture, rule: int | None, member_id: 
     mock_bot = mocker.AsyncMock(spec=commands.Bot)
     cog = query.Query(mock_bot)
     await cog.rules.callback(
+        # pyrefly: ignore[bad-argument-type]
         cog,
         mock_itx,
+        # pyrefly: ignore[bad-argument-type]
         rule,
+        # pyrefly: ignore[bad-argument-count]
         mock_itx.user if member_id else None,  # pyright: ignore[reportCallIssue]
     )
     mock_itx.response.send_message.assert_awaited_once()

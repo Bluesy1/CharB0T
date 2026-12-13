@@ -278,7 +278,7 @@ class Giveaways(Cog):
             )
             return
         async with self.bot.pool.acquire() as conn:
-            giveaway = conn.fetchrow("SELECT * FROM giveaway WHERE channel = $1", message.channel.id)
+            giveaway = await conn.fetchrow("SELECT * FROM giveaway WHERE channel = $1", message.channel.id)
             if not giveaway:
                 await interaction.response.send_message(
                     "This command can only be used on giveaway messages.", ephemeral=True
@@ -310,9 +310,11 @@ class Giveaways(Cog):
                 everyone = guild.default_role
                 overwrites = channel.overwrites
                 everyone_overwrite = overwrites.get(everyone, discord.PermissionOverwrite())
+                # pyrefly: ignore[missing-attribute]
                 everyone_overwrite.send_messages = False
                 overwrites[everyone] = everyone_overwrite
                 deliverer_overwrite = overwrites.get(deliverer, discord.PermissionOverwrite())
+                # pyrefly: ignore[missing-attribute]
                 deliverer_overwrite.send_messages = True
                 overwrites[deliverer] = deliverer_overwrite
                 await channel.edit(overwrites=overwrites)
@@ -342,6 +344,7 @@ class Giveaways(Cog):
                     entries = [
                         entry
                         for entry in entries
+                        # pyrefly: ignore[missing-attribute]
                         if any(entry.author.get_role(role_id) for role_id in required_roles)  # pyright: ignore[reportAttributeAccessIssue]
                     ]
 

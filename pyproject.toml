@@ -38,13 +38,16 @@ dependencies = [
 	"validators==0.29.0",
 ]
 
+[tool.pyrefly.errors]
+bad-override = "ignore"
+
 [project.optional-dependencies]
 dev = [
 	"aioresponses==0.7.9",
 	"asyncpg-stubs==0.32.0",
 	"ruff==0.14.8",
 	"pre-commit==3.6.1",
-	"pyright==1.1.400",
+    "pyrefly>=1.5.3",
 	"pytest==9.2.0",
 	"pytest-asyncio==1.4.1",
 	"pytest-mock==3.17.0",
@@ -118,3 +121,16 @@ keep-runtime-typing = true
 [tool.ruff.lint.isort]
 known-local-folder = ["backup", "main", "card", "tictactoe", "sudoku", "shrugman", "bot", "errors"]
 lines-after-imports = 2
+
+[tool.pyrefly]
+project-excludes = [
+    "**/__pycache__/**/*",
+    "venv",
+    ".git",
+    ".venv",
+    "**/node_modules",
+    "**/.*",
+    "**/xcfp",
+]
+python-platform = "linux"
+infer-with-first-use = false

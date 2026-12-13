@@ -36,6 +36,7 @@ async def test_sudoku_command_no_puzzle(mock_inter, mocker: MockerFixture):
     mockedRequest = mocker.AsyncMock(return_value="", spec=Reputation._get_sudoku)
     cog = Reputation()
     cog._get_sudoku = mockedRequest
+    # pyrefly: ignore[bad-argument-count, bad-argument-type]
     await cog.sudoku.callback(cog, mock_inter, False)  # pyright: ignore[reportCallIssue]
     mock_inter.response.defer.assert_awaited_once()
     mockedRequest.assert_awaited_once()
@@ -57,6 +58,7 @@ NAME=layout TYPE=hidden VALUE="">"""
     mockedRequest = mocker.AsyncMock(return_value=mock_resp, spec=Reputation._get_sudoku)
     cog = Reputation()
     cog._get_sudoku = mockedRequest
+    # pyrefly: ignore[bad-argument-count, bad-argument-type]
     await cog.sudoku.callback(cog, mock_inter, False)  # pyright: ignore[reportCallIssue]
     mockedRequest.assert_awaited_once()
     mock_inter.response.defer.assert_awaited_once()
@@ -69,6 +71,7 @@ NAME=layout TYPE=hidden VALUE="">"""
 async def test_tictactoe_command(mock_inter, mocker: MockerFixture):
     """Test that the code for the tictactoe command functions as expected."""
     cog = Reputation()
+    # pyrefly: ignore[bad-argument-count, bad-argument-type]
     await cog.tictactoe.callback(cog, mock_inter, 1)  # pyright: ignore[reportCallIssue,reportArgumentType]
     mock_inter.response.defer.assert_awaited_once()
     mock_inter.followup.send.assert_awaited_once()
@@ -89,6 +92,7 @@ async def test_shrugman_command(mock_bot, mocker: MockerFixture):
         followup=mocker.AsyncMock(spec=discord.Webhook),
         client=mock_bot,
     )
+    # pyrefly: ignore[bad-argument-count, bad-argument-type]
     await cog.shrugman.callback(cog, mock_interaction)  # pyright: ignore[reportCallIssue]
     mock_interaction.response.defer.assert_awaited_once()
     mock_interaction.followup.send.assert_awaited_once()
@@ -103,6 +107,7 @@ async def test_minesweeper_command(
 ):
     """Test that the code for the minesweeper command functions as expected."""
     cog = Reputation()
+    # pyrefly: ignore[bad-argument-count, bad-argument-type]
     await cog.minesweeper.callback(cog, mock_inter, difficulty)  # pyright: ignore[reportCallIssue]
     mock_inter.response.defer.assert_awaited_once()
     mock_inter.followup.send.assert_awaited_once()

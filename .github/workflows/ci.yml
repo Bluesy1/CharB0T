@@ -63,13 +63,8 @@ jobs:
       - name: Run pytest
         id: pytest
         run: pytest
-      - name: Run Pyright
-        if: ${{ success() || failure() }}
-        uses: jakebailey/pyright-action@v3.0.2
-        with:
-          warnings: false
-          annotate: ${{ matrix.python-version != '3.13' && 'none' || 'all' }}
-          version: 1.1.400 # Optional
+      - name: Run Pyrefly Type Checker
+        run: pyrefly check --output-format=github
   verify-lockfile:
     runs-on: ubuntu-slim
     env:

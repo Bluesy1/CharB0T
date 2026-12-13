@@ -237,6 +237,7 @@ class Sudoku(ui.View):
             if self.cell is not None:  # skipcq: PTC-W0048  # pragma: no branch
                 if self.cell.editable and not self.noting_mode:
                     self.moves += 1
+                    # pyrefly: ignore[bad-argument-type]
                     self.cell.value = int(button.label)  # pyright: ignore[reportArgumentType]
                     self.level = "Block"
                     self.cell.possible_values.clear()
@@ -250,6 +251,7 @@ class Sudoku(ui.View):
                         self.update_keypad()
                         await interaction.edit_original_response(embed=self.cell_choose_embed(), view=self)
                 elif self.cell.editable:
+                    # pyrefly: ignore[bad-argument-type]
                     real_val = int(button.label)  # pyright: ignore[reportArgumentType]
                     if real_val not in self.cell.possible_values:
                         self.cell.possible_values.add(real_val)

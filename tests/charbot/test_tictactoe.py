@@ -45,6 +45,7 @@ async def test_view_player_win(mocker: MockerFixture):
     view.game = mocker.Mock(spec=Game)
     view.game.play = lambda position: None
     view.game.points = lambda: (1, 1)
+    # pyrefly: ignore[bad-assignment]
     view.display = lambda: None  # pyright: ignore[reportAttributeAccessIssue]
     mock_interaction = mocker.AsyncMock(spec=discord.Interaction)
     mock_interaction.client = mocker.AsyncMock(spec=CBot)
@@ -66,6 +67,7 @@ async def test_view_bot_win(mocker: MockerFixture):
     view.game.has_player_lost = lambda: True
     view.game.has_player_won = lambda: False
     view.game.points = lambda: (1, 1)
+    # pyrefly: ignore[bad-assignment]
     view.display = lambda: None  # pyright: ignore[reportAttributeAccessIssue]
     view.top_left.disabled = True
     view.mid_left.disabled = True
@@ -93,6 +95,7 @@ async def test_view_tie(mocker: MockerFixture):
     view.game.has_player_won = lambda: False
     view.game.is_draw = lambda: True
     view.game.points = lambda: (1, 1)
+    # pyrefly: ignore[bad-assignment]
     view.display = lambda: None  # pyright: ignore[reportAttributeAccessIssue]
     for button in view._buttons:
         button.disabled = True

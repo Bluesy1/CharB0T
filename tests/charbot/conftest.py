@@ -18,6 +18,7 @@ if os.name != "nt":
 
 
 @pytest.fixture(scope="session")
+# pyrefly: ignore[bad-return]
 def cluster() -> asyncpg.cluster.TempCluster:  # pyright: ignore[reportInvalidTypeForm]
     """Create the temp database cluster"""
     test_cluster = asyncpg.cluster.TempCluster()
@@ -28,6 +29,7 @@ def cluster() -> asyncpg.cluster.TempCluster:  # pyright: ignore[reportInvalidTy
 
 
 @pytest_asyncio.fixture(scope="function")
+# pyrefly: ignore[bad-return]
 async def database(cluster) -> asyncpg.Pool:  # pyright: ignore[reportInvalidTypeForm]
     """Create a database pool for a test."""
     pool: asyncpg.Pool[asyncpg.Record] = await asyncpg.create_pool(**cluster.get_connection_spec(), database="postgres")

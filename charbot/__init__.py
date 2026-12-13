@@ -67,6 +67,7 @@ class _Config:
         return cls.__instance__
 
     def __getitem__(self, item: str) -> dict[str, Any]:
+        # pyrefly: ignore[bad-return]
         return self.get(item)  # pyright: ignore[reportReturnType]
 
     @_functools.cache
@@ -91,7 +92,7 @@ class _Config:
         except TypeError:
             self.logger.exception(
                 "Tried to get key %s from config file, but a non string key %r of type %s was passed.",
-                ":".join([str(arg) for arg in args]),
+                ":".join(args),
                 badkey,
                 type(badkey),
             )

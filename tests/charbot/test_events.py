@@ -51,7 +51,7 @@ def test_urlextract(string: str, expected: bool, mocker: MockerFixture):
     """Test if the url regex hits expected cases"""
     bot = mocker.AsyncMock(spec=CBot)
     cog = events.Events(bot)
-    assert bool(cog.extractor.has_urls(string)) == expected
+    assert cog.extractor.has_urls(string) == expected
 
 
 def test_url_allowed_forum_channel(mocker: MockerFixture):
