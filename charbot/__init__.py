@@ -92,7 +92,8 @@ class _Config:
         except TypeError:
             self.logger.exception(
                 "Tried to get key %s from config file, but a non string key %r of type %s was passed.",
-                ":".join(args),
+                # pyrefly: ignore[unnecessary-type-conversion]
+                ":".join([str(arg) for arg in args]),
                 badkey,
                 type(badkey),
             )

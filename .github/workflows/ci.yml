@@ -64,6 +64,7 @@ jobs:
         id: pytest
         run: pytest
       - name: Run Pyrefly Type Checker
+        if: ${{ success() || failure()}}
         run: pyrefly check --output-format=github
   verify-lockfile:
     runs-on: ubuntu-slim
