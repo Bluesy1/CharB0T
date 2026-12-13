@@ -341,8 +341,11 @@ class ModSupportModal(ui.Modal, title="Mod Support Form"):
         else:
             perms[guild.get_role(_MOD_ROLE)] = _PERMS_SHOW_CHANNEL
         channel = await guild.create_text_channel(
+            self.channel_name,
+            category=category,
             # pyrefly: ignore[bad-argument-type]
-            self.channel_name, category=category, overwrites=perms, topic=self.short_description.value
+            overwrites=perms,
+            topic=self.short_description.value,
         )
         long = "     They supplied a longer description: "
         await channel.send(

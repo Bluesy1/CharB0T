@@ -25,9 +25,9 @@ classifiers = [
 dependencies = [
 	"asyncpg==0.32.0",
 	"discord.py[speed]==2.7.1",
-	"jishaku[procinfo]==2.8.0",
-	"niquests[speedups]==3.21.2",
-	"orjson==3.13.0",
+	"jishaku[procinfo]==2.8.1",
+	"niquests[speedups]==3.21.3",
+	"meteorjson[orjson]==3.13.0",
 	"Pillow==13.0.0",
 	"pytesseract==0.3.13",
 	"sentry-sdk==2.60.0",
@@ -37,6 +37,9 @@ dependencies = [
 	"uvloop==0.23.0 ; sys_platform != 'win32'",
 	"validators==0.29.0",
 ]
+
+[tool.uv]
+exclude-dependencies = ["orjson"]
 
 [tool.pyrefly.errors]
 bad-override = "ignore"
@@ -49,7 +52,7 @@ dev = [
 	"pre-commit==3.6.1",
     "pyrefly>=1.5.3",
 	"pytest==9.2.0",
-	"pytest-asyncio==1.4.1",
+	"pytest-asyncio==1.5.0",
 	"pytest-mock==3.17.0",
 	"toml==0.10.2",
 ]
